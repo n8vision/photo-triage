@@ -31,11 +31,11 @@ The first look through your library takes a few minutes.
 > [!TIP]
 > Passing it to a friend? Send them the link to this page. If you send the file itself over WhatsApp, the Mac refuses to open the app.
 
-<img src="docs/welcome.webp" width="720" alt="The welcome screen with one button: Allow access to Photos">
+<img src="docs/welcome.webp" width="560" alt="The welcome screen with one button: Allow access to Photos">
 
 ## Use it
 
-| | |
+| Button | What it does |
 |---|---|
 | **✓ / ✕** | Click the circle on a photo to switch between keep and remove |
 | **Keep / Remove** | Accept the choice and go to the next group. Or press `return` |

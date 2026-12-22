@@ -113,7 +113,7 @@ struct OnboardingView: View {
     var aiSetup: some View {
         VStack(spacing: 20) {
             Text("Want AI to help choose?").font(.system(size: 30, weight: .bold))
-            Text("Optional. Without it, Photo Triage still finds every group and makes a best guess from sharpness and your hearts and edits. With AI, it looks at faces, moments and framing, and matches people's choices much more often.")
+            Text("Optional. Without it, Photo Triage still finds every group and makes a best guess from sharpness and your hearts, edits and albums. With AI, it looks at faces, moments and framing, and matches people's choices much more often.")
                 .font(.title3).multilineTextAlignment(.center).foregroundStyle(.secondary)
             VStack(alignment: .leading, spacing: 12) {
                 Picker("Service", selection: $provider) {
@@ -136,7 +136,7 @@ struct OnboardingView: View {
                 } label: { Text("Use AI").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6) }
                 .buttonStyle(.borderedProminent).controlSize(.large).disabled(key.trimmingCharacters(in: .whitespaces).count < 10)
             }
-            Text("Only small copies of the photos in each group are sent to the AI service, nothing else. Your key is kept in your Mac's Keychain.")
+            Text("With AI, each group's photos are sent to the AI service as small copies, with their size, whether you edited them, and the names of albums they're in. Your key is kept in your Mac's Keychain.")
                 .font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
     }
@@ -177,8 +177,8 @@ struct AISettings: View {
                 Picker("AI service", selection: $s.provider) { ForEach(Provider.allCases) { Text($0.label).tag($0) } }
                     .onChange(of: settings.provider) { keyDraft = ""; editingKey = false; state.aiSettingsChanged() }
             } footer: {
-                Text(p == .none ? "Free mode: Photo Triage makes a best guess from sharpness, hearts and edits. Nothing leaves your Mac."
-                                : "Only small copies of the photos in each group are sent to \(p.label). Nothing else leaves your Mac.")
+                Text(p == .none ? "Free mode: Photo Triage makes a best guess from sharpness, hearts, edits and albums. Nothing leaves your Mac."
+                                : "Sent to \(p.label) for each group: small copies of the photos, their size, whether you edited them, and the names of albums they're in. Nothing else leaves your Mac.")
             }
 
             if p != .none {

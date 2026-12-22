@@ -96,7 +96,7 @@ It stops at a monthly limit, $20 unless you change it in Settings.
 
 - **No account, no tracking, no server of ours.**
 - **Free version:** finding and choosing both happen on your Mac.
-- **With AI on:** for each group, the app sends the AI company you picked small copies of the photos (up to 1024 pixels), their size, whether you edited them, and **the names of your albums they're in**. Version 1.0's own screens say only the photos are sent; this list is the complete one.
+- **With AI on:** for each group, the app sends the AI company you picked small copies of the photos (up to 1024 pixels), their size, whether you edited them, and **the names of your albums they're in**.
 - Your key is stored in your Mac's Keychain. Your choices are stored in `~/Library/Application Support/Photo Triage`.
 
 ## Good to know
@@ -143,14 +143,17 @@ You need Xcode. No other packages.
 ```bash
 git clone https://github.com/n8vision/photo-triage.git
 cd photo-triage
-xcodebuild -project PhotoTriage.xcodeproj -scheme PhotoTriage -configuration Release \
-  -derivedDataPath build/local CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= build
+xcodebuild -project PhotoTriage.xcodeproj -scheme PhotoTriage -configuration Release -derivedDataPath build/local build
 open "build/local/Build/Products/Release/Photo Triage.app"
 ```
 
-`release.sh` makes the signed, notarized download. It needs an Apple Developer account, so change the signing name and team in it to your own.
+`release.sh` makes the signed, notarized download. It needs an Apple Developer account, and uses the certificate in your keychain.
 
 </details>
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, for free.
 
 ---
 

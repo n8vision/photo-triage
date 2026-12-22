@@ -250,7 +250,7 @@ struct RowMarker: View {
             ProgressView().controlSize(.mini)
         } else if state.picks[g.key]?.byAI == true && !state.seenAI.contains(g.key) {
             Image(systemName: "sparkles").font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(state.selID == g.id ? AnyShapeStyle(.white) : AnyShapeStyle(.tint)).help("New AI suggestion")
+                .foregroundStyle(state.selID == g.id ? AnyShapeStyle(.primary) : AnyShapeStyle(.tint)).help("New AI suggestion")
         } else { Color.clear }
     }
 }
@@ -285,9 +285,9 @@ struct GroupRow: View {
         .padding(.vertical, 6)
     }
     @ViewBuilder var chip: some View {
-        let on = state.selID == g.id
+        let on = state.selID == g.id   // .primary turns white on the blue row and dark on the grey one
         if state.waitingForAI(g) {
-            Text(state.aiBusy.contains(g.id) ? "AI is choosing…" : "waiting for AI").font(.caption).foregroundStyle(on ? AnyShapeStyle(.white.opacity(0.8)) : AnyShapeStyle(.tertiary))
+            Text(state.aiBusy.contains(g.id) ? "AI is choosing…" : "waiting for AI").font(.caption).foregroundStyle(on ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tertiary))
         } else if !state.isMarked(g) {
             Text("not looked at yet").font(.caption).foregroundStyle(.tertiary)
         } else {
@@ -298,9 +298,9 @@ struct GroupRow: View {
                     if let b = state.freed(g) { Text("·").opacity(0.6); Text(fmtBytes(b)) }
                 }
                 .font(.system(size: 12, weight: .semibold)).monospacedDigit().lineLimit(1)
-                .foregroundStyle(on ? .white : dropRed)
+                .foregroundStyle(on ? AnyShapeStyle(.primary) : AnyShapeStyle(dropRed))
                 .padding(.horizontal, 8).padding(.vertical, 3)
-                .background(on ? Color.white.opacity(0.22) : dropRed.opacity(0.12), in: Capsule())
+                .background(on ? AnyShapeStyle(.primary.opacity(0.16)) : AnyShapeStyle(dropRed.opacity(0.12)), in: Capsule())
             }
         }
     }
